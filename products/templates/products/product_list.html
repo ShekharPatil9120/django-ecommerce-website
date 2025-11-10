@@ -1,0 +1,17 @@
+{% extends 'core/base.html' %}
+{% block title %}Products{% endblock %}
+{% block content %}
+<h2>All Products</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+  {% for p in products %}
+  <div style="border:1px solid #ccc;padding:10px;width:200px;">
+    {% if p.image %}
+      <img src="{{ p.image.url }}" width="150">
+    {% endif %}
+    <h3>{{ p.name }}</h3>
+    <p>₹{{ p.price }}</p>
+    <a href="/products/{{ p.id }}/">View</a>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}
